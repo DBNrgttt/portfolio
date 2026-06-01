@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Nguyễn Bá Đức</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+            color: #334155; 
+            line-height: 1.7;
+        }
+        
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background: 
+                radial-gradient(circle, #cbd5e1 1px, transparent 1px),
+                linear-gradient(-45deg, #f8fafc, #e0f2fe, #f1f5f9, #eef2ff);
+            background-size: 20px 20px, 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            background-attachment: fixed;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0 0, 0% 50%; }
+            50% { background-position: 10px 10px, 100% 50%; }
+            100% { background-position: 0 0, 0% 50%; }
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        nav a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 25px;
+            transition: color 0.3s ease;
+        }
+        
+        nav a:hover { color: #0284c7; }
+
+        section {
+            min-height: 100vh;
+            padding: 130px 10% 80px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 { 
+            font-size: 2.2rem; 
+            color: #0f172a; 
+            margin-bottom: 30px; 
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 30px;
+            background-color: #0284c7;
+            margin-right: 15px;
+            border-radius: 4px;
+        }
+        
+        h3 { color: #1e293b; font-size: 1.3rem; margin-top: 0; font-weight: 700;}
+        p, li { font-size: 1.05rem; }
+        .highlight { color: #0284c7; font-weight: 700; }
+
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            flex-wrap: wrap; 
+        }
+
+        .profile-image-wrapper {
+            flex-shrink: 0;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, #0284c7, #7dd3fc);
+            box-shadow: 0 15px 35px rgba(2, 132, 199, 0.2);
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .profile-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            box-sizing: border-box;
+            display: block;
+            background-color: #ffffff;
+        }
+
+        .profile-text { flex: 1; min-width: 300px; } 
+        .profile-text h1 { font-size: 3.5rem; color: #0f172a; margin: 0 0 15px 0; letter-spacing: -1px; font-weight: 800; }
+
+        .portfolio-goals {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(2, 132, 199, 0.05);
+            border-left: 4px solid #0284c7;
+            border-radius: 8px;
+        }
+        .portfolio-goals p { margin: 0 0 10px 0; font-weight: 700; color: #0f172a; }
+        .portfolio-goals ul { margin: 0; padding-left: 20px; font-size: 1.05rem; }
+        .portfolio-goals li { margin-bottom: 8px; }
+        .portfolio-goals li:last-child { margin-bottom: 0; }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #0284c7;
+        }
+
+        .info-item { display: flex; flex-direction: column; }
+        .info-label { font-size: 0.9rem; color: #64748b; text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
+        .info-value { font-size: 1.05rem; color: #0f172a; font-weight: 600; }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .project-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 35px 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column; 
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: #7dd3fc;
+            box-shadow: 0 20px 25px -5px rgba(2, 132, 199, 0.1);
+        }
+        
+        .tag {
+            display: inline-block;
+            background-color: #f0f9ff;
+            color: #0369a1;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border: 1px solid #bae6fd;
+            align-self: flex-start;
+        }
+
+        .btn-file {
+            display: inline-block;
+            margin-top: auto; 
+            padding: 10px 20px;
+            background-color: #0284c7;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            text-align: center;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.2);
+        }
+        
+        .btn-file:hover {
+            background-color: #0369a1;
+            transform: translateY(-2px);
+        }
+
+        .btn-pdf { background-color: #ef4444; box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.2); }
+        .btn-pdf:hover { background-color: #dc2626; }
+
+        .process-box {
+            margin: 25px 0;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0284c7;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        footer { text-align: center; padding: 40px; background-color: rgba(248, 250, 252, 0.9); color: #64748b; border-top: 1px solid #e2e8f0; }
+        footer a { color: #0284c7; text-decoration: none; font-weight: 600; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .profile-container { 
+                flex-direction: column; 
+                text-align: center; 
+            }
+            .profile-image-wrapper {
+                margin: 0 auto; 
+            }
+            .info-grid { 
+                grid-template-columns: 1fr; 
+                border-left: none; 
+                border-top: 4px solid #0284c7; 
+            }
+            .info-item[style*="grid-column"] {
+                grid-column: 1 / -1 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#gioi-thieu">1. Giới Thiệu</a>
+        <a href="#du-an">2. Hồ Sơ Dự Án</a>
+        <a href="#tong-ket">3. Tổng Kết</a>
+    </nav>
+
+    <!-- TRANG GIỚI THIỆU -->
+    <section id="gioi-thieu">
+        <div class="profile-container">
+            <div class="profile-image-wrapper">
+                <img src="avatar.jpg" alt="Chân dung Nguyễn Bá Đức">
+            </div>
+            
+            <div class="profile-text">
+                <h1>Nguyễn Bá Đức</h1>
+                
+                <p style="margin-top: 0;">Đây là Digital Portfolio tổng hợp các kết quả thực hành và nghiên cứu cá nhân trong lĩnh vực Công nghệ Thông tin. Định hướng chuyên môn hiện tại của tôi tập trung vào <span class="highlight">kiến trúc phần mềm, lập trình ứng dụng Java</span> và tích hợp các giải pháp Trí tuệ nhân tạo.</p>
+                
+                <div class="portfolio-goals">
+                    <p>Mục tiêu của Portfolio:</p>
+                    <ul>
+                        <li><strong>Trình bày kỹ năng số:</strong> Minh chứng năng lực khai thác công cụ nghiên cứu học thuật, ứng dụng AI tạo sinh và quản lý dự án.</li>
+                        <li><strong>Lưu trữ tập trung:</strong> Xây dựng hệ thống lưu trữ trực tuyến để quản lý, đánh giá và chia sẻ tài liệu chuyên ngành một cách tối ưu.</li>
+                    </ul>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Mã sinh viên</span>
+                        <span class="info-value">25020126</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Chuyên ngành</span>
+                        <span class="info-value">Công nghệ Thông tin</span>
+                    </div>
+                    <div class="info-item" style="grid-column: 1 / -1;">
+                        <span class="info-label">Đơn vị đào tạo</span>
+                        <span class="info-value">Đại học Công nghệ - ĐHQGHN (VNU-UET)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANG DỰ ÁN -->
+    <section id="du-an">
+        <h2>Hồ Sơ Dự Án</h2>
+        <p style="margin-bottom: 40px;">Tập hợp và trình bày các bài tập đã hoàn thành. <strong>(Nhấn vào nút đính kèm để xem chi tiết báo cáo gốc)</strong>.</p>
+        
+        <div class="project-grid">
+            <div class="project-card">
+                <span class="tag">Bài 1: Máy tính và thiết bị</span>
+                <h3>Thao tác cơ bản với tệp tin và thư mục</h3>
+                <p><strong>Mục tiêu:</strong> Rèn luyện kỹ năng quản lý tệp tin và thư mục thành thạo trên hệ điều hành Windows.</p>
+                <p><strong>Quá trình thực hiện:</strong> Khởi tạo cấu trúc thư mục học tập, thực hành các lệnh thao tác trực tiếp (sao chép, cắt, dán, đổi tên) và thiết lập quy trình xóa/khôi phục dữ liệu an toàn trên File Explorer.</p>
+                <a href="25020126 Nguyễn Bá Đức Bài 1.pdf" target="_blank" class="btn-file btn-pdf">📕 Xem Báo cáo (PDF)</a>
+            </div>
+            
+            <div class="project-card">
+                <span class="tag">Bài 2: Khai thác dữ liệu</span>
+                <h3>Tìm kiếm và đánh giá thông tin học thuật</h3>
+                <p><strong>Mục tiêu:</strong> Phát triển kỹ năng tìm kiếm và đánh giá thông tin học thuật từ các nguồn đáng tin cậy.</p>
+                <p><strong>Quá trình thực hiện:</strong> Sử dụng các toán tử tìm kiếm nâng cao để thu thập tài liệu chuyên ngành (IDS/AI). Áp dụng bộ tiêu chí đánh giá độ tin cậy của nguồn và chuẩn hóa danh mục tài liệu tham khảo.</p>
+                <a href="25020126 Nguyễn Bá Đức Bài 2.pdf" target="_blank" class="btn-file btn-pdf">📕 Xem Báo cáo (PDF)</a>
+            </div>
+            
+            <div class="project-card">
+                <span class="tag">Bài 3: Trí tuệ nhân tạo</span>
+                <h3>Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+                <p><strong>Mục tiêu:</strong> Phát triển kỹ năng viết prompt hiệu quả để tận dụng tối đa khả năng của LLMs.</p>
+                <p><strong>Quá trình thực hiện:</strong> Phân tích và thử nghiệm các cấu trúc câu lệnh từ cơ bản đến nâng cao (nhập vai, cung cấp ngữ cảnh, Few-shot prompting) nhằm tối ưu hóa câu trả lời của AI cho các tác vụ tóm tắt mã nguồn.</p>
+                <a href="25020126 Nguyễn Bá Đức Bài 3.pdf" target="_blank" class="btn-file btn-pdf">📕 Xem Báo cáo (PDF)</a>
+            </div>
+            
+            <div class="project-card">
+                <span class="tag">Bài 4: Giao tiếp môi trường số</span>
+                <h3>Sử dụng công cụ hợp tác trực tuyến</h3>
+                <p><strong>Mục tiêu:</strong> Thành thạo các công cụ trực tuyến và thể hiện năng lực quản lý dự án nhóm.</p>
+                <p><strong>Quá trình thực hiện:</strong> Khởi tạo Workspace trên Trello để theo dõi tiến độ Kanban. Thiết lập kênh trao đổi Discord và tích hợp kho lưu trữ chung trên Google Drive để đồng bộ hóa tài liệu dự án.</p>
+                <a href="25020126 Nguyễn Bá Đức Bài 4.pdf" target="_blank" class="btn-file btn-pdf">📕 Xem Báo cáo (PDF)</a>
+            </div>
+            
+            <div class="project-card">
+                <span class="tag">Bài 5: Sáng tạo nội dung số</span>
+                <h3>Sử dụng AI tạo sinh hỗ trợ nội dung</h3>
+                <p><strong>Mục tiêu:</strong> Khai thác các công cụ AI tạo sinh để hỗ trợ quá trình thiết kế, sáng tạo nội dung.</p>
+                <p><strong>Quá trình thực hiện:</strong> Kết hợp Gemini để xây dựng kịch bản thuyết trình, sử dụng DALL-E 3 để tạo tài nguyên hình ảnh minh họa và thiết kế bản trình bày hoàn chỉnh trên nền tảng Canva.</p>
+                <a href="25020126 Nguyễn Bá Đức Bài 5.pdf" target="_blank" class="btn-file btn-pdf">📕 Xem Báo cáo (PDF)</a>
+            </div>
+            
+            <div class="project-card">
+                <span class="tag">Bài 6: Liêm chính học thuật</span>
+                <h3>Sử dụng AI có Trách nhiệm trong học tập</h3>
+                <p><strong>Mục tiêu:</strong> Phát triển kỹ năng sử dụng AI minh bạch và tuân thủ nguyên tắc đạo đức học thuật.</p>
+                <p><strong>Quá trình thực hiện:</strong> Nghiên cứu bộ quy chuẩn đạo đức, thực hành kiểm tra tỷ lệ đạo văn bằng các công cụ quét chuyên dụng và thiết lập quy trình khai báo minh bạch nguồn gốc nội dung do AI tạo ra.</p>
+                <a href="25020126 Nguyễn Bá Đức Bài 6.pdf" target="_blank" class="btn-file btn-pdf">📕 Xem Báo cáo (PDF)</a>
+            </div>
+            
+            <div class="project-card">
+                <span class="tag">Bài 7: AI trong Kỹ thuật</span>
+                <h3>Phân tích tài liệu với trợ lý nghiên cứu AI</h3>
+                <p><strong>Mục tiêu:</strong> Ứng dụng AI chuyên sâu để tổng quan, phân tích và trích xuất dữ liệu khoa học.</p>
+                <p><strong>Quá trình thực hiện:</strong> Cung cấp các nghiên cứu về mô hình học máy vào trợ lý AI để trích xuất cấu trúc dữ liệu. Đánh giá chéo kết quả do AI tóm tắt với bản gốc để đảm bảo độ chính xác kỹ thuật.</p>
+                <a href="25020126 Nguyễn Bá Đức Bài 7.pdf" target="_blank" class="btn-file btn-pdf">📕 Xem Báo cáo (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANG TỔNG KẾT ĐÃ ĐƯỢC VIẾT LẠI CHUẨN BAREM -->
+    <section id="tong-ket">
+        <h2>Tổng Kết & Đánh Giá</h2>
+        <p>Quá trình xây dựng Digital Portfolio này là một hành trình nhìn lại và tổng hợp toàn bộ những giá trị học thuật đã tích lũy. Dưới đây là những đánh giá tổng quan về dự án:</p>
+        
+        <div class="process-box">
+            <h3 style="margin-top: 0; color: #0284c7; font-size: 1.2rem;">1. Trải nghiệm và cảm nhận cá nhân</h3>
+            <p>Việc tự tay phát triển Portfolio này mang lại cho tôi một trải nghiệm thực chứng quý giá. Đây không đơn thuần là một thủ tục nộp bài, mà là cơ hội để tôi hệ thống hóa lại quy trình làm việc, rèn luyện tính kỷ luật và sự chỉn chu trong việc số hóa, lưu trữ các tài sản trí tuệ cá nhân mang dáng dấp của một kỹ sư công nghệ thực thụ.</p>
+
+            <h3 style="color: #0284c7; font-size: 1.2rem; margin-top: 20px;">2. Kiến thức và kỹ năng trọng tâm</h3>
+            <p>Kỹ năng quan trọng nhất tôi làm chủ được là <strong>tư duy hệ thống</strong> và <strong>ứng dụng AI có trách nhiệm</strong>. Việc thành thạo kỹ thuật Prompt Engineering giúp tôi khai thác tối đa sức mạnh của mô hình ngôn ngữ lớn (LLMs) vào nghiên cứu chuyên môn. Đồng thời, khả năng vận hành đồng bộ hệ sinh thái làm việc trực tuyến (Trello, Discord, Google Workspace) đã nâng cao đáng kể hiệu suất quản lý dự án.</p>
+
+            <h3 style="color: #0284c7; font-size: 1.2rem; margin-top: 20px;">3. Điểm tâm đắc và Thách thức gặp phải</h3>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Điểm tâm đắc nhất:</strong> Tạo ra được một không gian web mang đậm dấu ấn cá nhân để trưng bày sản phẩm. Việc liên kết trực tiếp các báo cáo học thuật thành một luồng dữ liệu xuyên suốt giúp tối ưu hóa hoàn toàn trải nghiệm đọc và tra cứu.</li>
+                <li><strong>Thách thức lớn nhất:</strong> Khó khăn lớn nhất nằm ở khâu biên tập và gỡ lỗi (debug) giao diện Front-end. Việc tinh lọc khối lượng lớn kiến thức từ 7 bài báo cáo thành các thông điệp súc tích đòi hỏi sự tập trung cao. Đặc biệt, việc tinh chỉnh CSS, ép tỷ lệ khung hình ảnh đại diện và căn chỉnh bố cục để trang web hiển thị không bị lệch trên mọi thiết bị màn hình đã tiêu tốn khá nhiều thời gian xử lý.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <a href="#gioi-thieu">↑ Lên đầu trang</a>
+    </footer>
+
+</body>
+</html>
